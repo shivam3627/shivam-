@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>SHIVAM SNEAKERS | Premium Sneaker Store</title>
+  <link rel="stylesheet" href="nike.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="announcement">
+    🔥 NEW COLLECTION AVAILABLE | SHOP YOUR FAVOURITE SNEAKERS
+  </div>
+
+  <header class="navbar">
+    <a href="#" class="logo">SHIVAM<span>.</span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#shop">Shop All</a>
+      <a href="#shop">Men</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button onclick="document.getElementById('searchInput').focus()">⌕</button>
+      <button onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="hero-label">THE SNEAKER DESTINATION</span>
+      <h1>WALK YOUR<br>OWN STYLE.</h1>
+      <p>Discover fresh sneaker styles and everyday streetwear. Find your perfect pair and order directly through WhatsApp.</p>
+      <a href="#shop" class="main-btn">EXPLORE COLLECTION →</a>
+    </div>
+    <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=1200" alt="Sneaker collection" class="hero-img">
+  </section>
+
+  <section class="features">
+    <div>🚚 <span>Delivery Across India</span></div>
+    <div>💬 <span>WhatsApp Ordering</span></div>
+    <div>👟 <span>Multiple Styles & Sizes</span></div>
+    <div>🤝 <span>Customer Support</span></div>
+  </section>
+
+  <main class="shop-section" id="shop">
+    <div class="section-title">
+      <span>OUR COLLECTION</span>
+      <h2>FIND YOUR PERFECT PAIR</h2>
+      <p>Explore our latest sneaker collection.</p>
+    </div>
+
+    <div class="category-bar">
+      <button class="category active" onclick="setCategory('All',this)">All Products</button>
+      <button class="category" onclick="setCategory('Jordan',this)">Jordan Style</button>
+      <button class="category" onclick="setCategory('Nike',this)">Nike Style</button>
+      <button class="category" onclick="setCategory('Adidas',this)">Adidas Style</button>
+      <button class="category" onclick="setCategory('Casual',this)">Casual</button>
+    </div>
+
+    <div class="filter-bar">
+      <input type="search" id="searchInput" placeholder="Search your favourite sneakers..." oninput="renderProducts()">
+
+      <select id="sizeFilter" onchange="renderProducts()">
+        <option value="All">All Sizes</option>
+        <option value="40">UK 6 / EU 40</option>
+        <option value="41">UK 7 / EU 41</option>
+        <option value="42">UK 8 / EU 42</option>
+        <option value="43">UK 9 / EU 43</option>
+        <option value="44">UK 10 / EU 44</option>
+        <option value="45">UK 11 / EU 45</option>
+      </select>
+
+      <select id="sortFilter" onchange="renderProducts()">
+        <option value="featured">Featured</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="discount">Biggest Discount</option>
+      </select>
+    </div>
+
+    <div class="result-text" id="resultText"></div>
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <section class="promo">
+    <div>
+      <span>YOUR STYLE. YOUR RULES.</span>
+      <h2>MAKE EVERY<br>STEP COUNT.</h2>
+      <p>Choose your favourite sneaker and order with us.</p>
+    </div>
+    <a href="#shop" class="main-btn white-btn">SHOP NOW →</a>
+  </section>
+
+  <section class="reviews">
+    <div class="section-title">
+      <span>WHY SHOP WITH US</span>
+      <h2>BUILT FOR SNEAKER LOVERS</h2>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div>★★★★★</div>
+        <h3>Great Selection</h3>
+        <p>Explore different sneaker styles and find your favourite look.</p>
+      </div>
+      <div class="review-card">
+        <div>★★★★★</div>
+        <h3>Easy Ordering</h3>
+        <p>Place your order directly through our WhatsApp chat.</p>
+      </div>
+      <div class="review-card">
+        <div>★★★★★</div>
+        <h3>Personal Support</h3>
+        <p>Talk to us about sizes, availability and delivery.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <a class="logo footer-logo" href="#">SHIVAM<span>.</span></a>
+        <p>Your destination for stylish sneakers.</p>
+        <p>Find your pair. Order with confidence.</p>
+      </div>
+      <div>
+        <h3>QUICK LINKS</h3>
+        <a href="#home">Home</a>
+        <a href="#shop">Shop All</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h3>CONTACT US</h3>
+        <a href="#" onclick="contactWhatsApp();return false;">WhatsApp Support</a>
+        <p>Customer assistance available through WhatsApp.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 SHIVAM SNEAKERS. ALL RIGHTS RESERVED.</div>
+  </footer>
+
+  <button class="whatsapp-float" onclick="contactWhatsApp()">☎ WhatsApp Us</button>
+
+  <!-- Product Details Modal -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeProductModal()">×</button>
+      <img id="modalImage" class="modal-image" src="" alt="Selected sneaker">
+      <h2 id="modalName">Product Name</h2>
+      <p id="modalPrice"></p>
+
+      <label>Select Shoe Size</label>
+      <select id="productSize">
+        <option value="">Choose Size</option>
+        <option value="40">UK 6 / EU 40</option>
+        <option value="41">UK 7 / EU 41</option>
+        <option value="42">UK 8 / EU 42</option>
+        <option value="43">UK 9 / EU 43</option>
+        <option value="44">UK 10 / EU 44</option>
+        <option value="45">UK 11 / EU 45</option>
+      </select>
+
+      <label>Quantity</label>
+      <input type="number" id="productQuantity" min="1" max="20" value="1">
+
+      <button class="modal-add" onclick="addToCart()">ADD TO CART</button>
+      <button class="modal-buy" onclick="buyNow()">BUY NOW ON WHATSAPP</button>
+    </div>
+  </div>
+
+  <!-- Shopping Cart -->
+  <div class="cart-overlay" id="cartOverlay" onclick="closeCartOutside(event)">
+    <div class="cart-panel">
+      <div class="cart-heading">
+        <h2>YOUR SHOPPING BAG</h2>
+        <button onclick="closeCart()">×</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="cart-total" id="cartTotal">Total: ₹0</div>
+      <button class="checkout-btn" onclick="openCheckout()">PROCEED TO CHECKOUT →</button>
+    </div>
+  </div>
+
+  <!-- Checkout -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeCheckout()">×</button>
+      <h2>DELIVERY DETAILS</h2>
+      <p>Enter your details to send your order to WhatsApp.</p>
+
+      <form id="checkoutForm" onsubmit="placeOrder(event)">
+        <label>Full Name</label>
+        <input id="customerName" required placeholder="Your name">
+
+        <label>Mobile Number</label>
+        <input id="customerPhone" type="tel" required pattern="[0-9]{10}" placeholder="10 digit mobile number">
+
+        <label>Full Delivery Address</label>
+        <textarea id="customerAddress" required placeholder="House no, street, city, state, PIN code"></textarea>
+
+        <label>Payment Preference</label>
+        <select id="paymentMethod">
+          <option value="Confirm with seller">Confirm with seller</option>
+          <option value="Cash on Delivery (if available)">Cash on Delivery (if available)</option>
+          <option value="Online payment (confirm with seller)">Online payment</option>
+        </select>
+
+        <button type="submit" class="modal-buy">SEND ORDER TO WHATSAPP</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="shoe.js"></script>
+</body>
+</html>
